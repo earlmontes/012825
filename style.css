@@ -1,0 +1,447 @@
+/* =========================================
+   CSS Variables & Base Reset
+   ========================================= */
+:root {
+  --bg-cream: #F3EFEA;
+  --bg-white-warm: #FAF8F5;
+  --card-light: #FAF8F5;
+  --card-tan: #D8C7B3;
+  --bg-dark: #1E1916;
+  --text-dark: #1E1916;
+  --text-muted: #7C736A;
+  --text-light: #F3EFEA;
+  --border-subtle: #E2DBD2;
+  --accent-green: #529E66;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* =========================================
+   Navigation Header
+   ========================================= */
+.site-header {
+  padding: 24px 0;
+  background-color: var(--bg-cream);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1080px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-dark);
+}
+
+/* =========================================
+   Hero Section
+   ========================================= */
+.hero {
+  padding: 40px 0 72px;
+  background-color: var(--bg-cream);
+}
+
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 8vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 440px;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.scroll-cue {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 44px;
+}
+
+/* Arch Image Styling */
+.hero-image-wrapper {
+  width: 100%;
+}
+
+.arch-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 3.85;
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  overflow: hidden;
+  background-color: #C49A76;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.arch-inner-border {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 16px 20px;
+}
+
+.photo-caption {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.status-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   Shared Section Typography
+   ========================================= */
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 5vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: #5C534A;
+}
+
+.section-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 460px;
+  margin-bottom: 36px;
+}
+
+/* =========================================
+   01 / About Section
+   ========================================= */
+.about-section {
+  background-color: var(--bg-white-warm);
+  padding: 76px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lead-statement {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin: 24px 0 40px;
+}
+
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.meta-value {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+/* =========================================
+   02 / Academic Record Section
+   ========================================= */
+.academics-section {
+  background-color: var(--bg-cream);
+  padding: 76px 0;
+}
+
+.grades-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grade-card {
+  padding: 28px 28px 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+}
+
+.card-light {
+  background-color: var(--card-light);
+}
+
+.card-tan {
+  background-color: var(--card-tan);
+  border-color: #CBB7A0;
+}
+
+.card-tag {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.card-tan .card-tag,
+.card-tan .sem-label,
+.card-tan .milestone-meta,
+.card-tan .milestone-sub {
+  color: #54493E;
+}
+
+.semester-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.sem-label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.sem-score {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-dark);
+}
+
+/* =========================================
+   03 / Recognition & Milestones Section
+   ========================================= */
+.awards-section {
+  background-color: var(--bg-cream);
+  padding: 20px 0 88px;
+}
+
+.milestones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.milestone-card {
+  padding: 26px 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+}
+
+.milestone-meta {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.milestone-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.milestone-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   04 / Dark Contact Footer
+   ========================================= */
+.contact-footer {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  padding: 76px 0 84px;
+}
+
+.label-dark {
+  color: #8C8278;
+}
+
+.contact-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  font-weight: 400;
+  color: var(--text-light);
+  margin-bottom: 36px;
+}
+
+.footer-divider {
+  border: 0;
+  border-top: 1px solid #332C27;
+  margin-bottom: 36px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: #8C8278;
+  margin-bottom: 6px;
+}
+
+.contact-value {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.contact-value:hover {
+  opacity: 0.8;
+}
+
+/* =========================================
+   Bottom Copyright Bar
+   ========================================= */
+.bottom-bar {
+  background-color: var(--bg-cream);
+  padding: 20px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bottom-bar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .bottom-bar-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+
